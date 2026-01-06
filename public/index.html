@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CYBGROUP2 - Distributed Communication</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-box">
+    <div class="login-header">
+      <i class="fas fa-comments"></i>
+      <h2>CYBGROUP2</h2>
+      <p>Distributed Communication System</p>
+    </div>
+    <input type="text" id="usernameInput" placeholder="Enter your name" />
+    <button id="joinBtn" type="button">
+      <i class="fas fa-sign-in-alt"></i> Join Chat
+    </button>
+    <div class="login-footer">
+      <p>Developed by Group 2</p>
+      <p>Richard Osai | Alexander Ameku | Prince Bonney | Christos Simon Esh</p>
+    </div>
+  </div>
+</div>
+
+<!-- GROUP DETAILS MODAL -->
+<div id="groupDetailsModal" class="modal hidden">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Group Info</h3>
+      <button id="closeGroupDetails" class="close-btn">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="group-avatar">
+        <i class="fas fa-users"></i>
+      </div>
+      <h2 id="modalGroupName">Group Name</h2>
+      <p id="modalGroupCreator">Created by: </p>
+      <p id="modalGroupDate">Created on: </p>
+      <p id="modalGroupMembers">Members: 0</p>
+      
+      <div class="group-media">
+        <h4><i class="fas fa-photo-video"></i> Media, Links and Docs</h4>
+        <div id="groupMediaList" class="media-list">
+          <p>No media shared yet</p>
+        </div>
+      </div>
+      
+      <div class="group-actions">
+        <button class="action-btn" id="exitGroupBtn">
+          <i class="fas fa-sign-out-alt"></i> Exit Group
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRIVATE CHAT MODAL -->
+<div id="privateChatModal" class="modal hidden">
+  <div class="modal-content private-chat-modal">
+    <div class="modal-header">
+      <h3>Private Chat with <span id="privateChatUserName"></span></h3>
+      <button id="closePrivateChat" class="close-btn">&times;</button>
+    </div>
+    <div class="private-chat-messages" id="privateChatMessages"></div>
+    <div class="private-chat-input">
+      <input type="text" id="privateMessageInput" placeholder="Type private message...">
+      <button id="sendPrivateBtn">
+        <i class="fas fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div class="app-container hidden" id="appContainer">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <!-- Current User Header -->
+    <div class="current-user">
+      <div class="user-avatar">
+        <i class="fas fa-user"></i>
+      </div>
+      <div class="user-info">
+        <h3 id="currentUserName">User</h3>
+        <p id="userStatus">Online</p>
+      </div>
+      <div class="sidebar-actions">
+        <button id="toggleFullscreenBtn" title="Fullscreen">
+          <i class="fas fa-expand"></i>
+        </button>
+        <button id="logoutBtn" title="Logout">
+          <i class="fas fa-sign-out-alt"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Search or start new chat">
+    </div>
+
+    <!-- Online Users -->
+    <div class="section">
+      <div class="section-header">
+        <h4><i class="fas fa-user-friends"></i> Online Users</h4>
+        <span id="onlineCount">0</span>
+      </div>
+      <ul id="onlineUsersList" class="users-list"></ul>
+    </div>
+
+    <!-- Groups -->
+    <div class="section">
+      <div class="section-header">
+        <h4><i class="fas fa-users"></i> Groups</h4>
+        <button id="addGroupBtn" class="add-btn">
+          <i class="fas fa-plus"></i>
+        </button>
+      </div>
+      <ul id="groupList" class="groups-list"></ul>
+    </div>
+
+    <!-- Developers Footer -->
+    <div class="developers-footer">
+      <p><strong>CYBGROUP2 - Distributed Communication System</strong></p>
+      <p>Developed by Group 2</p>
+      <p class="dev-names">Richard Osai | Alexander Ameku | Prince Bonney | Christos Simon Esh</p>
+      <p class="version">v2.0.0</p>
+    </div>
+  </aside>
+
+  <!-- MAIN CHAT AREA -->
+  <main class="chat-section">
+    <!-- Chat Header -->
+    <header class="chat-header">
+      <div class="chat-info">
+        <div class="chat-avatar">
+          <i class="fas fa-users" id="chatAvatarIcon"></i>
+        </div>
+        <div class="chat-details">
+          <h2 id="chatTitle">Select a chat</h2>
+          <p id="chatSubtitle">Click on a group to start chatting</p>
+        </div>
+      </div>
+      <div class="chat-actions">
+        <button id="groupInfoBtn" title="Group info" disabled>
+          <i class="fas fa-info-circle"></i>
+        </button>
+        <button id="attachFileBtn" title="Attach file" disabled>
+          <i class="fas fa-paperclip"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- System Messages -->
+    <div id="systemMessage" class="system-message hidden">
+      <span id="systemMessageText"></span>
+    </div>
+
+    <!-- Chat Messages -->
+    <div class="chat-messages" id="chatMessages">
+      <div class="welcome-message">
+        <i class="fas fa-comments"></i>
+        <h3>Welcome to CYBGROUP2</h3>
+        <p>Select a group or start a private chat to begin messaging</p>
+        <p class="dev-credits">Developed by Group 2: Richard Osai, Alexander Ameku, Prince Bonney, Christos Simon Esh</p>
+      </div>
+    </div>
+
+    <!-- Message Input -->
+    <div class="chat-input">
+      <div class="input-actions">
+        <button id="emojiBtn" disabled>
+          <i class="far fa-smile"></i>
+        </button>
+        <button id="attachmentBtn" disabled>
+          <i class="fas fa-paperclip"></i>
+        </button>
+      </div>
+      <input type="text" id="messageInput" placeholder="Type a message" disabled />
+      <div class="send-actions">
+        <button id="voiceMsgBtn" disabled>
+          <i class="fas fa-microphone"></i>
+        </button>
+        <button id="sendBtn" disabled>
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
